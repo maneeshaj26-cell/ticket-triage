@@ -46,4 +46,3 @@ See [evidence/](evidence/README.md). [Technical decision note](docs/Technical%20
 
 ## Reuse and contributions
 No workshop code is reused. Libraries: scikit-learn, boto3. Code drafted with AI assistance (Claude).
-My contribution: <describe what you configured, changed, ran and verified>.
