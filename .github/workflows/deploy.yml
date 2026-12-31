@@ -1,0 +1,19 @@
+name: Deploy model
+on:
+  workflow_dispatch:
+    inputs:
+      model_package_arn: {description: "Approved version ARN (empty = latest; older ARN = rollback)", required: false}
+permissions: {id-token: write, contents: read}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env: {AWS_REGION: ap-south-1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install boto3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: {role-to-assume: "${{ vars.AWS_ROLE_ARN }}", aws-region: ap-south-1}
+      - run: python deploy/deploy.py "$ARN"
+        env: {ARN: "${{ inputs.model_package_arn }}"}
